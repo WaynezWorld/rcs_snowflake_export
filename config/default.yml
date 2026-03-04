@@ -1,0 +1,48 @@
+# Snowflake Export config — used by run_snowflake_export.py
+# Set sensitive values via environment variables, not here.
+# Copy to config/local.yml to override defaults.
+
+# ── Snowflake connection ───────────────────────────────────────────────────
+# Override with env vars: SNOWFLAKE_ACCOUNT, SNOWFLAKE_USER, SNOWFLAKE_PASSWORD
+snowflake:
+  account: ""
+  user: ""
+  password: ""
+  authenticator: ""     # Set to "externalbrowser" for SSO
+  warehouse: ""
+  database: "DB_BI_P_EDW"
+  schema: "CCBCC_RCT_SELFSERVICE"
+  role: ""
+
+# ── Forecast mart export ───────────────────────────────────────────────────
+forecast_mart:
+  enabled: true
+  export_to_snowflake: true       # master write switch
+  database: "DB_BI_P_SANDBOX"
+  schema: "SANDBOX"
+  run_table: "RCT_FORECAST_RUNS"
+  monthly_table: "RCT_FORECAST_MONTHLY"
+  daily_table: "RCT_FORECAST_DAILY"
+  backtest_table: "RCT_FORECAST_BACKTEST"
+  metrics_table: "RCT_FORECAST_METRICS"
+
+# ── Snowflake export feature flags ─────────────────────────────────────────
+snowflake_export:
+  enabled: true
+  write_monthly_predictions: true
+  write_daily_predictions: true
+  write_backtests: true
+  write_metrics: true
+  fail_on_export_error: false     # log warning and continue on write failure
+  max_retries: 3
+  retry_backoff_base: 0.5
+
+# ── Logging ───────────────────────────────────────────────────────────────
+logging:
+  level: "INFO"
+  format: "%(asctime)s - %(name)s - %(levelname)s - %(message)s"
+  file: "logs/rct_forecast.log"
+
+# ── Output ────────────────────────────────────────────────────────────────
+output:
+  results_path: "results/"

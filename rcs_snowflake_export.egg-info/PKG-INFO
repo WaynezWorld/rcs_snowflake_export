@@ -1,0 +1,7 @@
+Metadata-Version: 2.4
+Name: rcs-snowflake-export
+Version: 0.1.0
+Summary: RCS Snowflake export module (rct_forecast.snowflake_export)
+Requires-Python: >=3.10
+Requires-Dist: pandas>=1.5
+Requires-Dist: pyyaml>=6.0
